@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reported Speech App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-300: #F9C97A;
+            --primary-500: #F4A329;
+            --primary-700: #B45309;
+            --secondary-300: #7EDAD6;
+            --secondary-500: #2BB6B4;
+            --secondary-700: #0F766E;
+            --accent-300: #F49DB8;
+            --accent-500: #E8467B;
+            --accent-700: #A61E4D;
+            --bg: #FFF7F2;
+            --surface: #FFFFFF;
+            --surface-alt: #F5F7FA;
+            --border: #E6E9EF;
+            --text: #1F2937;
+            --text-2: #4B5563;
+            --text-muted: #6B7280;
+            --text-inverse: #FFFFFF;
+            --success: #2F9E44;
+            --warning: #F59F00;
+            --error: #D92D20;
+            --info: #2563EB;
+        }
+        body {
+            font-family: "Inter", "Nunito", system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .main-tab-btn {
+            padding: 0.75rem 1.25rem;
+            font-weight: 600;
+            color: var(--primary-700);
+            background-color: var(--surface);
+            border: 2px solid var(--border);
+            border-bottom: none;
+            border-radius: 12px 12px 0 0;
+            transition: all 180ms ease;
+            transform: translateY(2px);
+        }
+        .main-tab-btn.active {
+            background-color: var(--surface);
+            border-color: var(--border);
+            color: var(--secondary-700);
+            z-index: 10;
+        }
+        .main-tab-btn:not(.active):hover {
+            background-color: var(--surface-alt);
+        }
+        .main-tab-content {
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            margin-top: -2px;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            color: var(--primary-700);
+            background-color: transparent;
+            border: 2px solid var(--primary-300);
+            transition: all 180ms ease;
+        }
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--secondary-500);
+            border-color: var(--secondary-500);
+            color: var(--text-inverse);
+            box-shadow: 0 4px 14px rgba(43, 182, 180, 0.3);
+        }
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(17, 24, 39, 0.08);
+            overflow: hidden;
+        }
+        .example-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        .example-grid > div {
+            padding: 1rem;
+            border-radius: 12px;
+        }
+        .example-grid .direct {
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--text-2);
+        }
+        .example-grid .reported {
+            background-color: var(--surface-alt);
+            border: 1px solid var(--border);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .example-grid .reported-text {
+            color: var(--secondary-700);
+            font-weight: 600;
+            display: none; 
+        }
+        .reveal-btn {
+            background-color: var(--secondary-500);
+            color: var(--text-inverse);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 180ms ease;
+            border: none;
+        }
+        .reveal-btn:hover {
+            filter: brightness(95%);
+        }
+        .grid-header { display: none; }
+        @media (min-width: 640px) {
+            .grid-header { display: contents; }
+            .grid-header h3 {
+                padding-bottom: 0.5rem;
+                border-bottom: 2px solid var(--border);
+                color: var(--text-muted);
+            }
+        }
+
+        /* Practice Page Styles */
+        .practice-input {
+            width: 100%;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            font-family: "Inter", sans-serif;
+            font-size: 1rem;
+            color: var(--text);
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+        .practice-input:focus {
+            outline: none;
+            border-color: var(--secondary-500);
+            box-shadow: 0 0 0 2px var(--secondary-300);
+        }
+        .practice-btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            color: var(--text-inverse);
+            background-color: var(--secondary-500);
+            transition: all 180ms ease;
+            border: none;
+            cursor: pointer;
+        }
+        .practice-btn:hover {
+            filter: brightness(95%);
+        }
+        .practice-btn.show-answer {
+            background-color: var(--warning);
+        }
+        .practice-btn.next {
+            background-color: var(--primary-500);
+        }
+        .practice-btn:disabled {
+            background-color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .feedback-box {
+            font-weight: 600;
+            padding: 0.75rem;
+            border-radius: 12px;
+            display: none;
+            margin-bottom: 1rem;
+        }
+        .feedback-box.correct {
+            background-color: var(--success);
+            color: var(--text-inverse);
+        }
+        .feedback-box.incorrect {
+            background-color: var(--error);
+            color: var(--text-inverse);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-2 text-[var(--primary-700)]">Reported Speech App</h1>
+            <p class="text-xl text-[var(--text-2)]">Learn, Practice, and Master</p>
+        </header>
+
+        <nav class="flex flex-wrap justify-center gap-2 mb-0" id="main-tab-nav">
+            <button class="main-tab-btn active" data-tab="rules">Rule Explorer</button>
+            <button class="main-tab-btn" data-tab="practice">Practice Page</button>
+        </nav>
+
+        <main id="main-tab-content">
+
+            <section id="rules" class="main-tab-pane card !border-none !shadow-none">
+                <nav class="flex flex-wrap justify-center gap-3 p-8 pb-4" id="rules-tab-nav">
+                    <button class="tab-btn active" data-tab="tenses">Tense Backshift</button>
+                    <button class="tab-btn" data-tab="pronouns">Pronoun Shift</button>
+                    <button class="tab-btn" data-tab="adverbs">Adverb Shift</button>
+                    <button class="tab-btn" data-tab="modals">Modal Verbs</button>
+                </nav>
+
+                <div id="rules-tab-content" class="pt-0 p-6 md:p-8">
+                    <section id="tenses" class="rules-tab-pane">
+                        <h2 class="text-3xl font-bold mb-6 text-center">Tense "Backshift"</h2>
+                        <div class="space-y-4">
+                            <div class="example-grid grid-header sm:grid">
+                                <h3 class="text-lg font-bold">Direct Speech</h3>
+                                <h3 class="text-lg font-bold">Reported Speech</h3>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">am</strong> cold." (Present Simple)</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he <strong class="text-[var(--success)]">was</strong> cold. (Past Simple)</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">am studying</strong>." (Present Cont.)</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she <strong class="text-[var(--success)]">was studying</strong>. (Past Cont.)</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">bought</strong> a new car." (Past Simple)</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he <strong class="text-[var(--success)]">had bought</strong> a new car. (Past Perfect)</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">have finished</strong>." (Present Perfect)</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she <strong class="text-[var(--success)]">had finished</strong>. (Past Perfect)</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">was working</strong>." (Past Cont.)</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he <strong class="text-[var(--success)]">had been working</strong>. (Past Perf. Cont.)</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">will</strong> call you." (Future 'Will')</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she <strong class="text-[var(--success)]">would</strong> call me. ('Would')</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="pronouns" class="rules-tab-pane" style="display: none;">
+                        <h2 class="text-3xl font-bold mb-6 text-center">Pronoun & Possessive Shift</h2>
+                        <div class="space-y-4">
+                            <div class="example-grid grid-header sm:grid">
+                                <h3 class="text-lg font-bold">Direct Speech</h3>
+                                <h3 class="text-lg font-bold">Reported Speech</h3>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"<strong class="text-[var(--error)]">I</strong> like <strong class="text-[var(--error)]">my</strong> car."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said <strong class="text-[var(--success)]">he</strong> liked <strong class="text-[var(--success)]">his</strong> car.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"<strong class="text-[var(--error)]">We</strong> are ready."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">They said <strong class="text-[var(--success)]">they</strong> were ready.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"<strong class="text-[var(--error)]">You</strong> must call <strong class="text-[var(--error)]">me</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She told him <strong class="text-[var(--success)]">he</strong> must call <strong class="text-[var(--success)]">her</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"This is <strong class="text-[var(--error)]">our</strong> house."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">They said it was <strong class="text-[var(--success)]">their</strong> house.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I'll see <strong class="text-[var(--error)]">you</strong> later."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He told <strong class="text-[var(--success)]">me</strong> he would see <strong class="text-[var(--success)]">me</strong> later.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="adverbs" class="rules-tab-pane" style="display: none;">
+                        <h2 class="text-3xl font-bold mb-6 text-center">Adverb Shift (Time & Place)</h2>
+                        <div class="space-y-4">
+                            <div class="example-grid grid-header sm:grid">
+                                <h3 class="text-lg font-bold">Direct Speech</h3>
+                                <h3 class="text-lg font-bold">Reported Speech</h3>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I'm busy <strong class="text-[var(--error)]">now</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he was busy <strong class="text-[var(--success)]">then</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I'll see you <strong class="text-[var(--error)]">today</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she would see me <strong class="text-[var(--success)]">that day</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I'm staying <strong class="text-[var(--error)]">here</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he was staying <strong class="text-[var(--success)]">there</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"We will meet <strong class="text-[var(--error)]">tomorrow</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">They said they would meet <strong class="text-[var(--success)]">the next day</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I saw him <strong class="text-[var(--error)]">yesterday</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she had seen him <strong class="text-[var(--success)]">the day before</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I saw her <strong class="text-[var(--error)]">last night</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he had seen her <strong class="text-[var(--success)]">the night before</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"We moved 2 years <strong class="text-[var(--error)]">ago</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">They said they had moved 2 years <strong class="text-[var(--success)]">before</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I'm leaving <strong class="text-[var(--error)]">next week</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she was leaving <strong class="text-[var(--success)]">the following week</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I'll call <strong class="text-[var(--error)]">tonight</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he would call <strong class="text-[var(--success)]">that night</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I forgot my phone <strong class="text-[var(--error)]">this morning</strong>."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she had forgotten her phone <strong class="text-[var(--success)]">that morning</strong>.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"<strong class="text-[var(--error)]">This</strong> is my favorite song."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said <strong class="text-[var(--success)]">that</strong> was his favorite song.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"Put the books on <strong class="text-[var(--error)]">this</strong> table."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She told me to put the books on <strong class="text-[var(--success)]">the</strong> table.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section id="modals" class="rules-tab-pane" style="display: none;">
+                        <h2 class="text-3xl font-bold mb-6 text-center">Modal Verbs: Shift vs. No Shift</h2>
+                        <div class="space-y-4">
+                            <div class="example-grid grid-header sm:grid">
+                                <h3 class="text-lg font-bold">Direct Speech</h3>
+                                <h3 class="text-lg font-bold">Reported Speech</h3>
+                            </div>
+                            <div class="col-span-2 text-lg font-bold text-[var(--accent-700)] pt-4">Modals That Shift</div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">can</strong> swim."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he <strong class="text-[var(--success)]">could</strong> swim.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">will</strong> be there."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she <strong class="text-[var(--success)]">would</strong> be there.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">must</strong> finish this."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he <strong class="text-[var(--success)]">had to</strong> finish it.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">may</strong> arrive late."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she <strong class="text-[var(--success)]">might</strong> arrive late.</span>
+                                </div>
+                            </div>
+                            <div class="col-span-2 text-lg font-bold text-[var(--secondary-700)] pt-6">Modals That (Usually) Don't Shift</div>
+                            <div class="example-grid">
+                                <div class="direct">"You <strong class="text-[var(--error)]">should</strong> rest."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said I <strong class="text-[var(--success)]">should</strong> rest.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">might</strong> go."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">She said she <strong class="text-[var(--success)]">might</strong> go.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"I <strong class="text-[var(--error)]">could</strong> help."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">He said he <strong class="text-[var(--success)]">could</strong> help.</span>
+                                </div>
+                            </div>
+                            <div class="example-grid">
+                                <div class="direct">"We <strong class="text-[var(--error)]">ought to</strong> leave."</div>
+                                <div class="reported">
+                                    <button class="reveal-btn">Click to Reveal</button>
+                                    <span class="reported-text">They said they <strong class="text-[var(--success)]">ought to</strong> leave.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section id="practice" class="main-tab-pane" style="display: none;">
+                
+                <div class="p-6 md:p-8">
+                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
+                        <nav class="flex flex-wrap justify-center gap-3" id="practice-tab-nav">
+                            <button class="tab-btn active" data-tab="correction">Correction (5pts)</button>
+                            <button class="tab-btn" data-tab="transformation">Transformation (8pts)</button>
+                            <button class="tab-btn" data-tab="race">Race Mode</button>
+                        </nav>
+                        <div class="card p-4 text-center">
+                            <span class="text-lg font-bold text-[var(--text-2)]">Total Score:</span>
+                            <span id="total-score" class="text-2xl font-bold text-[var(--secondary-700)]">0</span>
+                        </div>
+                    </div>
+
+                    <div id="practice-tab-content">
+                        
+                        <section id="correction" class="practice-tab-pane card p-6 md:p-8">
+                            <h2 class="text-2xl font-bold mb-4">Sentence Correction</h2>
+                            <p class="text-lg text-[var(--text-2)] mb-6">Find all the mistakes in the reported sentence and correct them.</p>
+                            
+                            <div class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)]">
+                                <strong class="text-[var(--text-muted)]">Direct:</strong>
+                                <p id="correction-direct" class="text-lg font-semibold">"I don't understand this grammar point."</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <strong class="text-[var(--text-muted)]">Reported (fix this):</strong>
+                                <input type="text" id="correction-input" class="practice-input mt-1" value="She said I don't understand this grammar point.">
+                            </div>
+                            
+                            <div id="correction-feedback" class="feedback-box"></div>
+                            <div id="correction-answer" class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border-l-4 border-[var(--success)] text-[var(--text-2)]" style="display: none;"></div>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button id="correction-check" class="practice-btn">Check</button>
+                                <button id="correction-show" class="practice-btn show-answer">Show Answer</button>
+                                <button id="correction-next" class="practice-btn next">Next Question</button>
+                            </div>
+                        </section>
+
+                        <section id="transformation" class="practice-tab-pane card p-6 md:p-8" style="display: none;">
+                            <h2 class="text-2xl font-bold mb-4">Sentence Transformation</h2>
+                            <p class="text-lg text-[var(--text-2)] mb-6">Complete the reported sentence.</p>
+
+                            <div class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)]">
+                                <strong class="text-[var(--text-muted)]">Direct:</strong>
+                                <p id="transform-direct" class="text-lg font-semibold">"I don't understand this grammar point."</p>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <strong class="text-[var(--text-muted)]">Reported:</strong>
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
+                                    <span id="transform-prompt" class="font-semibold text-[var(--text-2)]">She said</span>
+                                    <input type="text" id="transform-input" class="practice-input flex-1" placeholder="...finish the sentence">
+                                </div>
+                            </div>
+                            
+                            <div id="transform-feedback" class="feedback-box"></div>
+                            <div id="transform-answer" class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border-l-4 border-[var(--success)] text-[var(--text-2)]" style="display: none;"></div>
+
+                            <div class="flex flex-wrap gap-3">
+                                <button id="transform-check" class="practice-btn">Check</button>
+                                <button id="transform-show" class="practice-btn show-answer">Show Answer</button>
+                                <button id="transform-next" class="practice-btn next">Next Question</button>
+                            </div>
+                        </section>
+
+                        <section id="race" class="practice-tab-pane card p-6 md:p-8" style="display: none;">
+                            <div id="race-start-screen">
+                                <h2 class="text-2xl font-bold mb-4">Race Mode</h2>
+                                <p class="text-lg text-[var(--text-2)] mb-6">Transform as many sentences as you can! You have 30 seconds for each one. Good luck!</p>
+                                <button id="race-start-btn" class="practice-btn next text-lg px-8 py-3">Start Race!</button>
+                            </div>
+
+                            <div id="race-game-screen" style="display: none;">
+                                <div class="flex justify-between items-center mb-6">
+                                    <h2 class="text-2xl font-bold">Race Mode</h2>
+                                    <div class="text-center">
+                                        <div class="text-sm text-[var(--text-muted)]">TIME LEFT</div>
+                                        <div id="race-timer" class="text-4xl font-bold text-[var(--error)]">30</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-sm text-[var(--text-muted)]">RACE SCORE</div>
+                                        <div id="race-score" class="text-4xl font-bold text-[var(--secondary-700)]">0</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)]">
+                                    <strong class="text-[var(--text-muted)]">Direct:</strong>
+                                    <p id="race-direct" class="text-lg font-semibold">"I don't understand this grammar point."</p>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <strong class="text-[var(--text-muted)]">Reported:</strong>
+                                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
+                                        <span id="race-prompt" class="font-semibold text-[var(--text-2)]">She said</span>
+                                        <input type="text" id="race-input" class="practice-input flex-1" placeholder="...finish the sentence">
+                                    </div>
+                                </div>
+                                <div id="race-feedback" class="feedback-box"></div>
+                                <button id="race-submit" class="practice-btn w-full text-lg py-3">Submit & Next</button>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+    <script>
+        // --- DATABASE ---
+        // A sample of 10 sentences. This can be expanded with all 50.
+        // --- THIS BLOCK IS CORRECTED ---
+        const practiceData = [
+            {
+                id: 1,
+                direct: "I don't understand this grammar point.",
+                correctionMistake: "She said I don't understand this grammar point.",
+                transformPrompt: "She said",
+                acceptableAnswers: [
+                    "She said she didn't understand that grammar point",
+                    "She said that she didn't understand that grammar point"
+                ]
+            },
+            {
+                id: 2,
+                direct: "We are studying for the test right now.",
+                correctionMistake: "They told me we are studying for the test right now.",
+                transformPrompt: "They told me",
+                acceptableAnswers: [
+                    "They told me they were studying for the test right then",
+                    "They told me that they were studying for the test right then"
+                ]
+            },
+            {
+                id: 3,
+                direct: "I saw him in the library yesterday.",
+                correctionMistake: "Anna said she saw him in the library yesterday.",
+                transformPrompt: "Anna said",
+                acceptableAnswers: [
+                    "Anna said she had seen him in the library the day before",
+                    "Anna said that she had seen him in the library the day before",
+                    "Anna said she had seen him in the library the previous day",
+                    "Anna said that she had seen him in the library the previous day"
+                ]
+            },
+            {
+                id: 4,
+                direct: "We will meet tomorrow at 4.",
+                correctionMistake: "Peter said we will meet tomorrow at 4.",
+                transformPrompt: "Peter said",
+                acceptableAnswers: [
+                    "Peter said they would meet the next day at 4",
+                    "Peter said that they would meet the next day at 4",
+                    "Peter said they would meet the following day at 4",
+                    "Peter said that they would meet the following day at 4"
+                ]
+            },
+            {
+                id: 5,
+                direct: "I can't come today.",
+                correctionMistake: "My friend said I can't come today.",
+                transformPrompt: "My friend said",
+                acceptableAnswers: [
+                    "My friend said he couldn't come that day",
+                    "My friend said that he couldn't come that day",
+                    "My friend said she couldn't come that day",
+                    "My friend said that she couldn't come that day"
+                ]
+            },
+            {
+                id: 6,
+                direct: "You must be quiet in this room.",
+                correctionMistake: "The teacher told us we must be quiet in this room.",
+                transformPrompt: "The teacher told us",
+                acceptableAnswers: [
+                    "The teacher told us we had to be quiet in that room",
+                    "The teacher told us that we had to be quiet in that room",
+                    "The teacher told us to be quiet in that room" // Also accepts the infinitive command form
+                ]
+            },
+            {
+                id: 7,
+                direct: "We moved to this city last year.",
+                correctionMistake: "He said they moved to this city last year.",
+                transformPrompt: "He said",
+                acceptableAnswers: [
+                    "He said they had moved to that city the year before",
+                    "He said that they had moved to that city the year before",
+                    "He said they had moved to that city the previous year",
+                    "He said that they had moved to that city the previous year"
+                ]
+            },
+            {
+                id: 8,
+                direct: "You should study more regularly.",
+                correctionMistake: "The teacher told him you should study more regularly.",
+                transformPrompt: "The teacher told him",
+                acceptableAnswers: [
+                    "The teacher told him he should study more regularly",
+                    "The teacher told him that he should study more regularly"
+                ]
+            },
+            {
+                id: 9,
+                direct: "I won't tell anyone your secret.",
+                correctionMistake: "She said I won't tell anyone my secret.",
+                transformPrompt: "She said",
+                acceptableAnswers: [
+                    "She said she wouldn't tell anyone my secret",
+                    "She said that she wouldn't tell anyone my secret"
+                    // Assuming 'your' refers to the person she's speaking to (me)
+                ]
+            },
+            {
+                id: 10,
+                direct: "I have lived here for ten years.",
+                correctionMistake: "He said he has lived here for ten years.",
+                transformPrompt: "He said",
+                acceptableAnswers: [
+                    "He said he had lived there for ten years",
+                    "He said that he had lived there for ten years"
+                ]
+            }
+        ];
+        // --- END OF CORRECTION ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- STATE VARIABLES ---
+            let totalScore = 0;
+            let practiceState = {}; // Tracks { 1: { answered: false, shown: false }, 2: ... }
+            let correctionIndex = 0;
+            let transformIndex = 0;
+            let raceIndex = 0;
+            let raceScore = 0;
+            let raceTimer;
+            let raceTimeLeft = 30;
+
+            // --- UI ELEMENTS ---
+            const mainTabNav = document.getElementById('main-tab-nav');
+            const mainTabPanes = document.querySelectorAll('.main-tab-pane');
+            const rulesTabNav = document.getElementById('rules-tab-nav');
+            const rulesTabPanes = document.querySelectorAll('.rules-tab-pane');
+            const rulesContent = document.getElementById('rules-tab-content');
+            const practiceTabNav = document.getElementById('practice-tab-nav');
+            const practiceTabPanes = document.querySelectorAll('.practice-tab-pane');
+            const scoreDisplay = document.getElementById('total-score');
+
+            // Correction UI
+            const corrDirect = document.getElementById('correction-direct');
+            const corrInput = document.getElementById('correction-input');
+            const corrCheck = document.getElementById('correction-check');
+            const corrShow = document.getElementById('correction-show');
+            const corrNext = document.getElementById('correction-next');
+            const corrFeedback = document.getElementById('correction-feedback');
+            const corrAnswer = document.getElementById('correction-answer');
+
+            // Transformation UI
+            const transDirect = document.getElementById('transform-direct');
+            const transPrompt = document.getElementById('transform-prompt');
+            const transInput = document.getElementById('transform-input');
+            const transCheck = document.getElementById('transform-check');
+            const transShow = document.getElementById('transform-show');
+            const transNext = document.getElementById('transform-next');
+            const transFeedback = document.getElementById('transform-feedback');
+            const transAnswer = document.getElementById('transform-answer');
+
+            // Race UI
+            const raceStartScreen = document.getElementById('race-start-screen');
+            const raceGameScreen = document.getElementById('race-game-screen');
+            const raceStartBtn = document.getElementById('race-start-btn');
+            const raceTimerDisplay = document.getElementById('race-timer');
+            const raceScoreDisplay = document.getElementById('race-score');
+            const raceDirect = document.getElementById('race-direct');
+            const racePrompt = document.getElementById('race-prompt');
+            const raceInput = document.getElementById('race-input');
+            const raceSubmit = document.getElementById('race-submit');
+            const raceFeedback = document.getElementById('race-feedback');
+
+            // --- UTILITY FUNCTIONS ---
+            
+            // --- THIS FUNCTION IS CORRECTED ---
+            // Normalizes text for checking: expands contractions, lowercase, no punctuation, single spaces
+            const normalize = (text) => {
+                if (typeof text !== 'string') return '';
+                let normalizedText = text.toLowerCase();
+                
+                // Expand common contractions
+                normalizedText = normalizedText.replace(/\bi'm\b/g, 'i am');
+                normalizedText = normalizedText.replace(/\byou're\b/g, 'you are');
+                normalizedText = normalizedText.replace(/\bhe's\b/g, 'he is'); // Note: 'he has' is also possible, but 'he is' is safer for normalization
+                normalizedText = normalizedText.replace(/\bshe's\b/g, 'she is'); // same
+                normalizedText = normalizedText.replace(/\bit's\b/g, 'it is'); // same
+                normalizedText = normalizedText.replace(/\bwe're\b/g, 'we are');
+                normalizedText = normalizedText.replace(/\bthey're\b/g, 'they are');
+                
+                normalizedText = normalizedText.replace(/\bi'll\b/g, 'i will');
+                normalizedText = normalizedText.replace(/\byou'll\b/g, 'you will');
+                normalizedText = normalizedText.replace(/\bhe'll\b/g, 'he will');
+                normalizedText = normalizedText.replace(/\bshe'll\b/g, 'she will');
+                normalizedText = normalizedText.replace(/\bwe'll\b/g, 'we will');
+                normalizedText = normalizedText.replace(/\bthey'll\b/g, 'they will');
+
+                normalizedText = normalizedText.replace(/\bdon't\b/g, 'do not');
+                normalizedText = normalizedText.replace(/\bdoesn't\b/g, 'does not');
+                normalizedText = normalizedText.replace(/\bdidn't\b/g, 'did not');
+                normalizedText = normalizedText.replace(/\bisn't\b/g, 'is not');
+                normalizedText = normalizedText.replace(/\baren't\b/g, 'are not');
+                normalizedText = normalizedText.replace(/\bwasn't\b/g, 'was not');
+                normalizedText = normalizedText.replace(/\bweren't\b/g, 'were not');
+                normalizedText = normalizedText.replace(/\bcan't\b/g, 'cannot'); // 'cannot' is one word
+                normalizedText = normalizedText.replace(/\bwon't\b/g, 'will not');
+                normalizedText = normalizedText.replace(/\bshouldn't\b/g, 'should not');
+                normalizedText = normalizedText.replace(/\bcouldn't\b/g, 'could not');
+                normalizedText = normalizedText.replace(/\bwouldn't\b/g, 'would not');
+                normalizedText = normalizedText.replace(/\bhasn't\b/g, 'has not');
+                normalizedText = normalizedText.replace(/\bhaven't\b/g, 'have not');
+                normalizedText = normalizedText.replace(/\bhadn't\b/g, 'had not');
+
+                // Now, remove punctuation and extra spaces
+                normalizedText = normalizedText.replace(/[^a-z0-9\s]/g, ''); // Remove anything that is NOT a letter, number, or space
+                normalizedText = normalizedText.replace(/\s+/g, ' ');       // Normalize whitespace
+                
+                return normalizedText.trim();
+            };
+            // --- END OF CORRECTION ---
+
+            // Initializes the state for all practice questions
+            const initializePracticeState = () => {
+                practiceData.forEach(q => {
+                    practiceState[q.id] = { answered: false, shown: false, points: 0 };
+                });
+            };
+
+            // Updates the main score display
+            const updateScore = () => {
+                totalScore = 0;
+                for (const id in practiceState) {
+                    totalScore += practiceState[id].points;
+                }
+                scoreDisplay.textContent = totalScore;
+            };
+
+            // Shows feedback message
+            const showFeedback = (element, message, isCorrect) => {
+                element.innerHTML = message;
+                element.className = isCorrect ? 'feedback-box correct' : 'feedback-box incorrect';
+                element.style.display = 'block';
+                setTimeout(() => {
+                    element.style.display = 'none';
+                }, 3000);
+            };
+
+            // --- TAB NAVIGATION LOGIC ---
+
+            // Main Tabs (Rules vs Practice)
+            mainTabNav.addEventListener('click', (e) => {
+                if (e.target.classList.contains('main-tab-btn')) {
+                    const tabId = e.target.getAttribute('data-tab');
+                    
+                    mainTabNav.querySelectorAll('.main-tab-btn').forEach(tab => tab.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    mainTabPanes.forEach(pane => {
+                        pane.style.display = (pane.id === tabId) ? 'block' : 'none';
+                    });
+                }
+            });
+
+            // Rules Tabs (Tenses, Pronouns, etc.)
+            rulesTabNav.addEventListener('click', (e) => {
+                if (e.target.classList.contains('tab-btn')) {
+                    const tabId = e.target.getAttribute('data-tab');
+                    
+                    rulesTabNav.querySelectorAll('.tab-btn').forEach(tab => tab.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    rulesTabPanes.forEach(pane => {
+                        pane.style.display = (pane.id === tabId) ? 'block' : 'none';
+                    });
+                }
+            });
+
+            // Practice Tabs (Correction, Transform, Race)
+            practiceTabNav.addEventListener('click', (e) => {
+                if (e.target.classList.contains('tab-btn')) {
+                    const tabId = e.target.getAttribute('data-tab');
+                    
+                    practiceTabNav.querySelectorAll('.tab-btn').forEach(tab => tab.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    practiceTabPanes.forEach(pane => {
+                        pane.style.display = (pane.id === tabId) ? 'block' : 'none';
+                    });
+                    
+                    // Stop race timer if navigating away
+                    if (tabId !== 'race' && raceTimer) {
+                        clearInterval(raceTimer);
+                    }
+                }
+            });
+
+            // --- RULE EXPLORER LOGIC ---
+            rulesContent.addEventListener('click', (e) => {
+                if (e.target.classList.contains('reveal-btn')) {
+                    const btn = e.target;
+                    const reportedContainer = btn.closest('.reported');
+                    const reportedText = reportedContainer.querySelector('.reported-text');
+
+                    if (reportedText) {
+                        btn.style.display = 'none';
+                        reportedText.style.display = 'inline'; 
+                    }
+                }
+            });
+
+            // --- PRACTICE: CORRECTION LOGIC ---
+
+            const loadCorrectionQuestion = (index) => {
+                const q = practiceData[index];
+                corrDirect.textContent = `"${q.direct}"`;
+                corrInput.value = q.correctionMistake;
+                
+                corrFeedback.style.display = 'none';
+                corrAnswer.style.display = 'none';
+                
+                const state = practiceState[q.id];
+                corrCheck.disabled = state.answered || state.shown;
+                corrShow.disabled = state.shown;
+                corrInput.disabled = state.answered || state.shown;
+
+                if (state.shown) {
+                    corrAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.acceptableAnswers[0]}`;
+                    corrAnswer.style.display = 'block';
+                    corrInput.value = q.acceptableAnswers[0];
+                }
+            };
+
+            corrCheck.addEventListener('click', () => {
+                const q = practiceData[correctionIndex];
+                const state = practiceState[q.id];
+                
+                if (state.answered || state.shown) return; 
+
+                const userInput = normalize(corrInput.value);
+                let isCorrect = false;
+
+                for (const answer of q.acceptableAnswers) {
+                    if (userInput === normalize(answer)) {
+                        isCorrect = true;
+                        break;
+                    }
+                }
+
+                if (isCorrect) {
+                    state.points = 5;
+                    state.answered = true;
+                    updateScore();
+                    showFeedback(corrFeedback, '<strong>Correct!</strong> (+5 Points)', true);
+                    corrCheck.disabled = true;
+                    corrShow.disabled = true;
+                    corrInput.disabled = true;
+                } else {
+                    showFeedback(corrFeedback, '<strong>Not quite.</strong> Check the tense, pronouns, and adverbs again.', false);
+                }
+            });
+
+            corrShow.addEventListener('click', () => {
+                const q = practiceData[correctionIndex];
+                const state = practiceState[q.id];
+
+                state.shown = true;
+                state.points = 0; // No points if answer is shown
+                updateScore();
+                
+                corrAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.acceptableAnswers[0]}`;
+                corrAnswer.style.display = 'block';
+                corrInput.value = q.acceptableAnswers[0];
+                
+                corrCheck.disabled = true;
+                corrShow.disabled = true;
+                corrInput.disabled = true;
+            });
+
+            corrNext.addEventListener('click', () => {
+                correctionIndex = (correctionIndex + 1) % practiceData.length;
+                loadCorrectionQuestion(correctionIndex);
+            });
+
+            // --- PRACTICE: TRANSFORMATION LOGIC ---
+
+            const loadTransformQuestion = (index) => {
+                const q = practiceData[index];
+                transDirect.textContent = `"${q.direct}"`;
+                transPrompt.textContent = q.transformPrompt;
+                transInput.value = '';
+
+                transFeedback.style.display = 'none';
+                transAnswer.style.display = 'none';
+                
+                const state = practiceState[q.id];
+                transCheck.disabled = state.answered || state.shown;
+                transShow.disabled = state.shown;
+                transInput.disabled = state.answered || state.shown;
+
+                if (state.shown) {
+                    const answerText = q.acceptableAnswers[0].replace(q.transformPrompt, '').trim();
+                    transAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.transformPrompt} ${answerText}`;
+                    transAnswer.style.display = 'block';
+                    transInput.value = answerText;
+                }
+            };
+
+            transCheck.addEventListener('click', () => {
+                const q = practiceData[transformIndex];
+                const state = practiceState[q.id];
+                
+                if (state.answered || state.shown) return;
+
+                const userInput = normalize(`${q.transformPrompt} ${transInput.value}`);
+                let isCorrect = false;
+
+                for (const answer of q.acceptableAnswers) {
+                    if (userInput === normalize(answer)) {
+                        isCorrect = true;
+                        break;
+                    }
+                }
+
+                if (isCorrect) {
+                    state.points = 8;
+                    state.answered = true;
+                    updateScore();
+                    showFeedback(transFeedback, '<strong>Excellent!</strong> (+8 Points)', true);
+                    transCheck.disabled = true;
+                    transShow.disabled = true;
+                    transInput.disabled = true;
+                } else {
+                    showFeedback(transFeedback, '<strong>Incorrect.</strong> Try again! Check all 4 rules.', false);
+                }
+            });
+
+            transShow.addEventListener('click', () => {
+                const q = practiceData[transformIndex];
+                const state = practiceState[q.id];
+
+                state.shown = true;
+                state.points = 0;
+                updateScore();
+                
+                // We need to find the part of the answer that ISN'T the prompt.
+                // Normalizing both the prompt and answer ensures a clean replacement.
+                const normalizedPrompt = normalize(q.transformPrompt);
+                const normalizedAnswer = normalize(q.acceptableAnswers[0]);
+                const answerText = normalizedAnswer.replace(normalizedPrompt, '').trim();
+
+                // We display the non-normalized versions for clarity.
+                const displayAnswer = q.acceptableAnswers[0].replace(q.transformPrompt, '').trim();
+
+                transAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.transformPrompt} ${displayAnswer}`;
+                transAnswer.style.display = 'block';
+                transInput.value = displayAnswer;
+                
+                transCheck.disabled = true;
+                transShow.disabled = true;
+                transInput.disabled = true;
+            });
+
+            transNext.addEventListener('click', () => {
+                transformIndex = (transformIndex + 1) % practiceData.length;
+                loadTransformQuestion(transformIndex);
+            });
+
+            // --- PRACTICE: RACE MODE LOGIC ---
+
+            const loadRaceQuestion = (index) => {
+                const q = practiceData[index];
+                raceDirect.textContent = `"${q.direct}"`;
+                racePrompt.textContent = q.transformPrompt;
+                raceInput.value = '';
+                raceInput.focus();
+                raceFeedback.style.display = 'none';
+                raceSubmit.disabled = false;
+            };
+
+            const raceTick = () => {
+                raceTimeLeft--;
+                raceTimerDisplay.textContent = raceTimeLeft;
+                if (raceTimeLeft <= 0) {
+                    showFeedback(raceFeedback, "<strong>Time's up!</strong> Next question.", false);
+                    nextRaceQuestion();
+                }
+            };
+
+            const nextRaceQuestion = () => {
+                clearInterval(raceTimer);
+                raceIndex = (raceIndex + 1) % practiceData.length;
+                loadRaceQuestion(raceIndex);
+                raceTimeLeft = 30;
+                raceTimerDisplay.textContent = raceTimeLeft;
+                raceTimer = setInterval(raceTick, 1000);
+            };
+
+            const checkRaceAnswer = () => {
+                const q = practiceData[raceIndex];
+                const userInput = normalize(`${q.transformPrompt} ${raceInput.value}`);
+                let isCorrect = false;
+
+                for (const answer of q.acceptableAnswers) {
+                    if (userInput === normalize(answer)) {
+                        isCorrect = true;
+                        break;
+                    }
+                }
+
+                if (isCorrect) {
+                    raceScore += 10;
+                    raceScoreDisplay.textContent = raceScore;
+                    showFeedback(raceFeedback, "<strong>Correct!</strong> (+10)", true);
+                } else {
+                    showFeedback(raceFeedback, "<strong>Incorrect.</strong> Keep going!", false);
+                }
+                raceSubmit.disabled = true; // Prevent multiple submits
+            };
+
+            raceStartBtn.addEventListener('click', () => {
+                raceStartScreen.style.display = 'none';
+                raceGameScreen.style.display = 'block';
+                
+                raceIndex = 0;
+                raceScore = 0;
+                raceScoreDisplay.textContent = raceScore;
+                
+                loadRaceQuestion(raceIndex);
+                
+                raceTimeLeft = 30;
+                raceTimerDisplay.textContent = raceTimeLeft;
+                raceTimer = setInterval(raceTick, 1000);
+            });
+            
+            raceSubmit.addEventListener('click', () => {
+                checkRaceAnswer();
+                setTimeout(nextRaceQuestion, 1000); // Wait 1 sec before next
+            });
+            
+            raceInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !raceSubmit.disabled) {
+                    checkRaceAnswer();
+                    setTimeout(nextRaceQuestion, 1000);
+                }
+            });
+
+
+            // --- INITIALIZATION ---
+            initializePracticeState();
+            loadCorrectionQuestion(correctionIndex);
+            loadTransformQuestion(transformIndex);
+            updateScore();
+        });
+    </script>
+</body>
+</html>
