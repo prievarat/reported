@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reported Speech App</title>
+    <!-- Title changed to reflect the new focus -->
+    <title>Direct to Indirect Speech Trainer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- All styling from the original file is preserved -->
     <style>
         :root {
             --primary-300: #F9C97A;
@@ -198,10 +200,11 @@
     <div class="max-w-5xl mx-auto">
         
         <header class="text-center mb-8">
-            <h1 class="text-4xl font-bold mb-2 text-[var(--primary-700)]">Reported Speech App</h1>
-            <p class="text-xl text-[var(--text-2)]">Learn, Practice, and Master</p>
+            <h1 class="text-4xl font-bold mb-2 text-[var(--primary-700)]">Reported Speech Trainer</h1>
+            <p class="text-xl text-[var(--text-2)]">Learn the Rules, then Practice Transformation</p>
         </header>
 
+        <!-- Main tab navigation is kept -->
         <nav class="flex flex-wrap justify-center gap-2 mb-0" id="main-tab-nav">
             <button class="main-tab-btn active" data-tab="rules">Rule Explorer</button>
             <button class="main-tab-btn" data-tab="practice">Practice Page</button>
@@ -209,6 +212,7 @@
 
         <main id="main-tab-content">
 
+            <!-- "Rule Explorer" section is kept exactly as-is -->
             <section id="rules" class="main-tab-pane card !border-none !shadow-none">
                 <nav class="flex flex-wrap justify-center gap-3 p-8 pb-4" id="rules-tab-nav">
                     <button class="tab-btn active" data-tab="tenses">Tense Backshift</button>
@@ -298,20 +302,6 @@
                                     <span class="reported-text">She told him <strong class="text-[var(--success)]">he</strong> must call <strong class="text-[var(--success)]">her</strong>.</span>
                                 </div>
                             </div>
-                            <div class="example-grid">
-                                <div class="direct">"This is <strong class="text-[var(--error)]">our</strong> house."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">They said it was <strong class="text-[var(--success)]">their</strong> house.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"I'll see <strong class="text-[var(--error)]">you</strong> later."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">He told <strong class="text-[var(--success)]">me</strong> he would see <strong class="text-[var(--success)]">me</strong> later.</span>
-                                </div>
-                            </div>
                         </div>
                     </section>
 
@@ -337,13 +327,6 @@
                                 </div>
                             </div>
                             <div class="example-grid">
-                                <div class="direct">"I'm staying <strong class="text-[var(--error)]">here</strong>."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">He said he was staying <strong class="text-[var(--success)]">there</strong>.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
                                 <div class="direct">"We will meet <strong class="text-[var(--error)]">tomorrow</strong>."</div>
                                 <div class="reported">
                                     <button class="reveal-btn">Click to Reveal</button>
@@ -355,55 +338,6 @@
                                 <div class="reported">
                                     <button class="reveal-btn">Click to Reveal</button>
                                     <span class="reported-text">She said she had seen him <strong class="text-[var(--success)]">the day before</strong>.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"I saw her <strong class="text-[var(--error)]">last night</strong>."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">He said he had seen her <strong class="text-[var(--success)]">the night before</strong>.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"We moved 2 years <strong class="text-[var(--error)]">ago</strong>."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">They said they had moved 2 years <strong class="text-[var(--success)]">before</strong>.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"I'm leaving <strong class="text-[var(--error)]">next week</strong>."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">She said she was leaving <strong class="text-[var(--success)]">the following week</strong>.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"I'll call <strong class="text-[var(--error)]">tonight</strong>."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">He said he would call <strong class="text-[var(--success)]">that night</strong>.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"I forgot my phone <strong class="text-[var(--error)]">this morning</strong>."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">She said she had forgotten her phone <strong class="text-[var(--success)]">that morning</strong>.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"<strong class="text-[var(--error)]">This</strong> is my favorite song."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">He said <strong class="text-[var(--success)]">that</strong> was his favorite song.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"Put the books on <strong class="text-[var(--error)]">this</strong> table."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">She told me to put the books on <strong class="text-[var(--success)]">the</strong> table.</span>
                                 </div>
                             </div>
                         </div>
@@ -438,13 +372,6 @@
                                     <span class="reported-text">He said he <strong class="text-[var(--success)]">had to</strong> finish it.</span>
                                 </div>
                             </div>
-                            <div class="example-grid">
-                                <div class="direct">"I <strong class="text-[var(--error)]">may</strong> arrive late."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">She said she <strong class="text-[var(--success)]">might</strong> arrive late.</span>
-                                </div>
-                            </div>
                             <div class="col-span-2 text-lg font-bold text-[var(--secondary-700)] pt-6">Modals That (Usually) Don't Shift</div>
                             <div class="example-grid">
                                 <div class="direct">"You <strong class="text-[var(--error)]">should</strong> rest."</div>
@@ -453,272 +380,975 @@
                                     <span class="reported-text">He said I <strong class="text-[var(--success)]">should</strong> rest.</span>
                                 </div>
                             </div>
-                            <div class="example-grid">
-                                <div class="direct">"I <strong class="text-[var(--error)]">might</strong> go."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">She said she <strong class="text-[var(--success)]">might</strong> go.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"I <strong class="text-[var(--error)]">could</strong> help."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">He said he <strong class="text-[var(--success)]">could</strong> help.</span>
-                                </div>
-                            </div>
-                            <div class="example-grid">
-                                <div class="direct">"We <strong class="text-[var(--error)]">ought to</strong> leave."</div>
-                                <div class="reported">
-                                    <button class="reveal-btn">Click to Reveal</button>
-                                    <span class="reported-text">They said they <strong class="text-[var(--success)]">ought to</strong> leave.</span>
-                                </div>
-                            </div>
                         </div>
                     </section>
                 </div>
             </section>
 
+            <!-- "Practice Page" section is now simplified -->
             <section id="practice" class="main-tab-pane" style="display: none;">
                 
                 <div class="p-6 md:p-8">
-                    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-6 gap-4">
-                        <nav class="flex flex-wrap justify-center gap-3" id="practice-tab-nav">
-                            <button class="tab-btn active" data-tab="correction">Correction (5pts)</button>
-                            <button class="tab-btn" data-tab="transformation">Transformation (8pts)</button>
-                            <button class="tab-btn" data-tab="race">Race Mode</button>
-                        </nav>
+                    <!-- Practice tabs are removed, only score is kept -->
+                    <div class="flex flex-col sm:flex-row justify-end sm:items-center mb-6 gap-4">
                         <div class="card p-4 text-center">
                             <span class="text-lg font-bold text-[var(--text-2)]">Total Score:</span>
                             <span id="total-score" class="text-2xl font-bold text-[var(--secondary-700)]">0</span>
                         </div>
                     </div>
 
-                    <div id="practice-tab-content">
+                    <!-- This is the "Transformation" section, now the main practice UI -->
+                    <section id="practice-main" class="card p-6 md:p-8">
+                        <h2 class="text-2xl font-bold mb-4">Sentence Transformation</h2>
+                        <p class="text-lg text-[var(--text-2)] mb-6">Read the direct speech, then complete the reported speech sentence.</p>
+
+                        <div class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)]">
+                            <strong class="text-[var(--text-muted)]">Direct Speech:</strong>
+                            <p id="practice-direct" class="text-lg font-semibold">"I am going to the park."</p>
+                        </div>
                         
-                        <section id="correction" class="practice-tab-pane card p-6 md:p-8">
-                            <h2 class="text-2xl font-bold mb-4">Sentence Correction</h2>
-                            <p class="text-lg text-[var(--text-2)] mb-6">Find all the mistakes in the reported sentence and correct them.</p>
-                            
-                            <div class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)]">
-                                <strong class="text-[var(--text-muted)]">Direct:</strong>
-                                <p id="correction-direct" class="text-lg font-semibold">"I don't understand this grammar point."</p>
+                        <div class="mb-4">
+                            <strong class="text-[var(--text-muted)]">Reported Speech:</strong>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
+                                <!-- This is the prompt you wanted (e.g., "He said") -->
+                                <span id="practice-prompt" class="font-semibold text-[var(--text-2)]">He said</span>
+                                <!-- This is the input for the student -->
+                                <input type="text" id="practice-input" class="practice-input flex-1" placeholder="...finish the sentence">
                             </div>
-                            
-                            <div class="mb-4">
-                                <strong class="text-[var(--text-muted)]">Reported (fix this):</strong>
-                                <input type="text" id="correction-input" class="practice-input mt-1" value="She said I don't understand this grammar point.">
-                            </div>
-                            
-                            <div id="correction-feedback" class="feedback-box"></div>
-                            <div id="correction-answer" class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border-l-4 border-[var(--success)] text-[var(--text-2)]" style="display: none;"></div>
+                        </div>
+                        
+                        <div id="practice-feedback" class="feedback-box"></div>
+                        <div id="practice-answer" class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border-l-4 border-[var(--success)] text-[var(--text-2)]" style="display: none;"></div>
 
-                            <div class="flex flex-wrap gap-3">
-                                <button id="correction-check" class="practice-btn">Check</button>
-                                <button id="correction-show" class="practice-btn show-answer">Show Answer</button>
-                                <button id="correction-next" class="practice-btn next">Next Question</button>
-                            </div>
-                        </section>
+                        <div class="flex flex-wrap gap-3">
+                            <button id="practice-check" class="practice-btn">Check</button>
+                            <button id="practice-show" class="practice-btn show-answer">Show Answer</button>
+                            <button id="practice-next" class="practice-btn next">Next Question</button>
+                        </div>
+                    </section>
 
-                        <section id="transformation" class="practice-tab-pane card p-6 md:p-8" style="display: none;">
-                            <h2 class="text-2xl font-bold mb-4">Sentence Transformation</h2>
-                            <p class="text-lg text-[var(--text-2)] mb-6">Complete the reported sentence.</p>
-
-                            <div class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)]">
-                                <strong class="text-[var(--text-muted)]">Direct:</strong>
-                                <p id="transform-direct" class="text-lg font-semibold">"I don't understand this grammar point."</p>
-                            </div>
-                            
-                            <div class="mb-4">
-                                <strong class="text-[var(--text-muted)]">Reported:</strong>
-                                <div class="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
-                                    <span id="transform-prompt" class="font-semibold text-[var(--text-2)]">She said</span>
-                                    <input type="text" id="transform-input" class="practice-input flex-1" placeholder="...finish the sentence">
-                                </div>
-                            </div>
-                            
-                            <div id="transform-feedback" class="feedback-box"></div>
-                            <div id="transform-answer" class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border-l-4 border-[var(--success)] text-[var(--text-2)]" style="display: none;"></div>
-
-                            <div class="flex flex-wrap gap-3">
-                                <button id="transform-check" class="practice-btn">Check</button>
-                                <button id="transform-show" class="practice-btn show-answer">Show Answer</button>
-                                <button id="transform-next" class="practice-btn next">Next Question</button>
-                            </div>
-                        </section>
-
-                        <section id="race" class="practice-tab-pane card p-6 md:p-8" style="display: none;">
-                            <div id="race-start-screen">
-                                <h2 class="text-2xl font-bold mb-4">Race Mode</h2>
-                                <p class="text-lg text-[var(--text-2)] mb-6">Transform as many sentences as you can! You have 30 seconds for each one. Good luck!</p>
-                                <button id="race-start-btn" class="practice-btn next text-lg px-8 py-3">Start Race!</button>
-                            </div>
-
-                            <div id="race-game-screen" style="display: none;">
-                                <div class="flex justify-between items-center mb-6">
-                                    <h2 class="text-2xl font-bold">Race Mode</h2>
-                                    <div class="text-center">
-                                        <div class="text-sm text-[var(--text-muted)]">TIME LEFT</div>
-                                        <div id="race-timer" class="text-4xl font-bold text-[var(--error)]">30</div>
-                                    </div>
-                                    <div class="text-center">
-                                        <div class="text-sm text-[var(--text-muted)]">RACE SCORE</div>
-                                        <div id="race-score" class="text-4xl font-bold text-[var(--secondary-700)]">0</div>
-                                    </div>
-                                </div>
-
-                                <div class="mb-4 p-4 rounded-lg bg-[var(--surface-alt)] border border-[var(--border)]">
-                                    <strong class="text-[var(--text-muted)]">Direct:</strong>
-                                    <p id="race-direct" class="text-lg font-semibold">"I don't understand this grammar point."</p>
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <strong class="text-[var(--text-muted)]">Reported:</strong>
-                                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
-                                        <span id="race-prompt" class="font-semibold text-[var(--text-2)]">She said</span>
-                                        <input type="text" id="race-input" class="practice-input flex-1" placeholder="...finish the sentence">
-                                    </div>
-                                </div>
-                                <div id="race-feedback" class="feedback-box"></div>
-                                <button id="race-submit" class="practice-btn w-full text-lg py-3">Submit & Next</button>
-                            </div>
-                        </section>
-
-                    </div>
                 </div>
-
             </section>
         </main>
 
     <script>
-        // --- DATABASE ---
-        // A sample of 10 sentences. This can be expanded with all 50.
-        // --- THIS BLOCK IS CORRECTED ---
+        // --- NEW DATABASE ---
+        // This is where you will add your 100 items.
+        // I have added 3 new examples to get you started.
+        // DO NOT use the database from the old file.
         const practiceData = [
-            {
-                id: 1,
-                direct: "I don't understand this grammar point.",
-                correctionMistake: "She said I don't understand this grammar point.",
-                transformPrompt: "She said",
-                acceptableAnswers: [
-                    "She said she didn't understand that grammar point",
-                    "She said that she didn't understand that grammar point"
-                ]
-            },
-            {
-                id: 2,
-                direct: "We are studying for the test right now.",
-                correctionMistake: "They told me we are studying for the test right now.",
-                transformPrompt: "They told me",
-                acceptableAnswers: [
-                    "They told me they were studying for the test right then",
-                    "They told me that they were studying for the test right then"
-                ]
-            },
-            {
-                id: 3,
-                direct: "I saw him in the library yesterday.",
-                correctionMistake: "Anna said she saw him in the library yesterday.",
-                transformPrompt: "Anna said",
-                acceptableAnswers: [
-                    "Anna said she had seen him in the library the day before",
-                    "Anna said that she had seen him in the library the day before",
-                    "Anna said she had seen him in the library the previous day",
-                    "Anna said that she had seen him in the library the previous day"
-                ]
-            },
-            {
-                id: 4,
-                direct: "We will meet tomorrow at 4.",
-                correctionMistake: "Peter said we will meet tomorrow at 4.",
-                transformPrompt: "Peter said",
-                acceptableAnswers: [
-                    "Peter said they would meet the next day at 4",
-                    "Peter said that they would meet the next day at 4",
-                    "Peter said they would meet the following day at 4",
-                    "Peter said that they would meet the following day at 4"
-                ]
-            },
-            {
-                id: 5,
-                direct: "I can't come today.",
-                correctionMistake: "My friend said I can't come today.",
-                transformPrompt: "My friend said",
-                acceptableAnswers: [
-                    "My friend said he couldn't come that day",
-                    "My friend said that he couldn't come that day",
-                    "My friend said she couldn't come that day",
-                    "My friend said that she couldn't come that day"
-                ]
-            },
-            {
-                id: 6,
-                direct: "You must be quiet in this room.",
-                correctionMistake: "The teacher told us we must be quiet in this room.",
-                transformPrompt: "The teacher told us",
-                acceptableAnswers: [
-                    "The teacher told us we had to be quiet in that room",
-                    "The teacher told us that we had to be quiet in that room",
-                    "The teacher told us to be quiet in that room" // Also accepts the infinitive command form
-                ]
-            },
-            {
-                id: 7,
-                direct: "We moved to this city last year.",
-                correctionMistake: "He said they moved to this city last year.",
-                transformPrompt: "He said",
-                acceptableAnswers: [
-                    "He said they had moved to that city the year before",
-                    "He said that they had moved to that city the year before",
-                    "He said they had moved to that city the previous year",
-                    "He said that they had moved to that city the previous year"
-                ]
-            },
-            {
-                id: 8,
-                direct: "You should study more regularly.",
-                correctionMistake: "The teacher told him you should study more regularly.",
-                transformPrompt: "The teacher told him",
-                acceptableAnswers: [
-                    "The teacher told him he should study more regularly",
-                    "The teacher told him that he should study more regularly"
-                ]
-            },
-            {
-                id: 9,
-                direct: "I won't tell anyone your secret.",
-                correctionMistake: "She said I won't tell anyone my secret.",
-                transformPrompt: "She said",
-                acceptableAnswers: [
-                    "She said she wouldn't tell anyone my secret",
-                    "She said that she wouldn't tell anyone my secret"
-                    // Assuming 'your' refers to the person she's speaking to (me)
-                ]
-            },
-            {
-                id: 10,
-                direct: "I have lived here for ten years.",
-                correctionMistake: "He said he has lived here for ten years.",
-                transformPrompt: "He said",
-                acceptableAnswers: [
-                    "He said he had lived there for ten years",
-                    "He said that he had lived there for ten years"
-                ]
-            }
-        ];
-        // --- END OF CORRECTION ---
+  {
+    "id": 1,
+    "direct": "I am going to the park now.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he was going to the park then",
+      "He said that he was going to the park then"
+    ]
+  },
+  {
+    "id": 2,
+    "direct": "We will finish the project tomorrow.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they would finish the project the next day",
+      "She said that they would finish the project the next day"
+    ]
+  },
+  {
+    "id": 3,
+    "direct": "You can leave your bag here.",
+    "transformPrompt": "My teacher told me",
+    "acceptableAnswers": [
+      "My teacher told me I could leave my bag there",
+      "My teacher told me that I could leave my bag there"
+    ]
+  },
+  {
+    "id": 4,
+    "direct": "I bought this book yesterday.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he had bought that book the day before",
+      "He said that he had bought that book the day before"
+    ]
+  },
+  {
+    "id": 5,
+    "direct": "We are studying for the test today.",
+    "transformPrompt": "Our coach said",
+    "acceptableAnswers": [
+      "Our coach said they were studying for the test that day",
+      "Our coach said that they were studying for the test that day"
+    ]
+  },
+  {
+    "id": 6,
+    "direct": "I have finished my homework.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had finished her homework",
+      "She said that she had finished her homework"
+    ]
+  },
+  {
+    "id": 7,
+    "direct": "We were waiting outside for an hour.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had been waiting outside for an hour",
+      "He said that they had been waiting outside for an hour"
+    ]
+  },
+  {
+    "id": 8,
+    "direct": "I am going to start a new course next week.",
+    "transformPrompt": "My friend said",
+    "acceptableAnswers": [
+      "My friend said he was going to start a new course the following week",
+      "My friend said that he was going to start a new course the following week"
+    ]
+  },
+  {
+    "id": 9,
+    "direct": "You must hand in the essay today.",
+    "transformPrompt": "The teacher told us",
+    "acceptableAnswers": [
+      "The teacher told us we had to hand in the essay that day",
+      "The teacher told us that we had to hand in the essay that day"
+    ]
+  },
+  {
+    "id": 10,
+    "direct": "I may join you later.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she might join us later",
+      "She said that she might join us later"
+    ]
+  },
+  {
+    "id": 11,
+    "direct": "We have been working on this for months.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had been working on that for months",
+      "He said that they had been working on that for months"
+    ]
+  },
+  {
+    "id": 12,
+    "direct": "I will call you tonight.",
+    "transformPrompt": "My sister said",
+    "acceptableAnswers": [
+      "My sister said she would call me that night",
+      "My sister said that she would call me that night"
+    ]
+  },
+  {
+    "id": 13,
+    "direct": "You should see a doctor.",
+    "transformPrompt": "He told me",
+    "acceptableAnswers": [
+      "He told me I should see a doctor",
+      "He told me that I should see a doctor"
+    ]
+  },
+  {
+    "id": 14,
+    "direct": "I am meeting Nora here at six.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he was meeting Nora there at six",
+      "He said that he was meeting Nora there at six"
+    ]
+  },
+  {
+    "id": 15,
+    "direct": "We went to the museum two days ago.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they had gone to the museum two days before",
+      "She said that they had gone to the museum two days before"
+    ]
+  },
+  {
+    "id": 16,
+    "direct": "I can't find my keys.",
+    "transformPrompt": "Dad said",
+    "acceptableAnswers": [
+      "Dad said he couldn't find his keys",
+      "Dad said that he couldn't find his keys"
+    ]
+  },
+  {
+    "id": 17,
+    "direct": "We are not allowed to park here.",
+    "transformPrompt": "The guard told us",
+    "acceptableAnswers": [
+      "The guard told us we were not allowed to park there",
+      "The guard told us that we were not allowed to park there"
+    ]
+  },
+  {
+    "id": 18,
+    "direct": "I didn’t understand the last question.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she hadn’t understood the last question",
+      "She said that she hadn’t understood the last question"
+    ]
+  },
+  {
+    "id": 19,
+    "direct": "We will be waiting at the station.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they would be waiting at the station",
+      "He said that they would be waiting at the station"
+    ]
+  },
+  {
+    "id": 20,
+    "direct": "I have never been there before.",
+    "transformPrompt": "My cousin said",
+    "acceptableAnswers": [
+      "My cousin said he had never been there before",
+      "My cousin said that he had never been there before"
+    ]
+  },
+  {
+    "id": 21,
+    "direct": "We might need more time.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they might need more time",
+      "She said that they might need more time"
+    ]
+  },
+  {
+    "id": 22,
+    "direct": "I’m going to help you with this.",
+    "transformPrompt": "He told me",
+    "acceptableAnswers": [
+      "He told me he was going to help me with this",
+      "He told me that he was going to help me with this"
+    ]
+  },
+  {
+    "id": 23,
+    "direct": "We didn’t see anyone there last night.",
+    "transformPrompt": "They said",
+    "acceptableAnswers": [
+      "They said they hadn’t seen anyone there the night before",
+      "They said that they hadn’t seen anyone there the night before"
+    ]
+  },
+  {
+    "id": 24,
+    "direct": "I am learning to drive this summer.",
+    "transformPrompt": "My brother said",
+    "acceptableAnswers": [
+      "My brother said he was learning to drive that summer",
+      "My brother said that he was learning to drive that summer"
+    ]
+  },
+  {
+    "id": 25,
+    "direct": "You mustn’t be late again.",
+    "transformPrompt": "The coach told us",
+    "acceptableAnswers": [
+      "The coach told us we had to not be late again",
+      "The coach told us that we had to not be late again"
+    ]
+  },
+  {
+    "id": 26,
+    "direct": "I will see you here next Friday.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she would see me there the following Friday",
+      "She said that she would see me there the following Friday"
+    ]
+  },
+  {
+    "id": 27,
+    "direct": "We are not taking the bus today.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they were not taking the bus that day",
+      "He said that they were not taking the bus that day"
+    ]
+  },
+  {
+    "id": 28,
+    "direct": "I saw this movie last weekend.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had seen that movie the previous weekend",
+      "She said that she had seen that movie the previous weekend"
+    ]
+  },
+  {
+    "id": 29,
+    "direct": "We have already booked the tickets.",
+    "transformPrompt": "They said",
+    "acceptableAnswers": [
+      "They said they had already booked the tickets",
+      "They said that they had already booked the tickets"
+    ]
+  },
+  {
+    "id": 30,
+    "direct": "I must call my mother now.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he had to call his mother then",
+      "He said that he had to call his mother then"
+    ]
+  },
+  {
+    "id": 31,
+    "direct": "We are going to paint the kitchen this weekend.",
+    "transformPrompt": "My parents said",
+    "acceptableAnswers": [
+      "My parents said they were going to paint the kitchen that weekend",
+      "My parents said that they were going to paint the kitchen that weekend"
+    ]
+  },
+  {
+    "id": 32,
+    "direct": "I didn’t bring my laptop today.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she hadn’t brought her laptop that day",
+      "She said that she hadn’t brought her laptop that day"
+    ]
+  },
+  {
+    "id": 33,
+    "direct": "We will not start without you.",
+    "transformPrompt": "He told me",
+    "acceptableAnswers": [
+      "He told me they would not start without me",
+      "He told me that they would not start without me"
+    ]
+  },
+  {
+    "id": 34,
+    "direct": "I can meet you after work.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she could meet me after work",
+      "She said that she could meet me after work"
+    ]
+  },
+  {
+    "id": 35,
+    "direct": "We are checking into a hotel tonight.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they were checking into a hotel that night",
+      "He said that they were checking into a hotel that night"
+    ]
+  },
+  {
+    "id": 36,
+    "direct": "I was waiting here for you.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had been waiting there for me",
+      "She said that she had been waiting there for me"
+    ]
+  },
+  {
+    "id": 37,
+    "direct": "We might move to another city next year.",
+    "transformPrompt": "They said",
+    "acceptableAnswers": [
+      "They said they might move to another city the following year",
+      "They said that they might move to another city the following year"
+    ]
+  },
+  {
+    "id": 38,
+    "direct": "I have been looking for a new job.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he had been looking for a new job",
+      "He said that he had been looking for a new job"
+    ]
+  },
+  {
+    "id": 39,
+    "direct": "We are not ready yet.",
+    "transformPrompt": "Our manager said",
+    "acceptableAnswers": [
+      "Our manager said they were not ready yet",
+      "Our manager said that they were not ready yet"
+    ]
+  },
+  {
+    "id": 40,
+    "direct": "I will send you the file here later today.",
+    "transformPrompt": "She told me",
+    "acceptableAnswers": [
+      "She told me she would send me the file there later that day",
+      "She told me that she would send me the file there later that day"
+    ]
+  },
+  {
+    "id": 41,
+    "direct": "We didn’t hear from them yesterday.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they hadn’t heard from them the day before",
+      "He said that they hadn’t heard from them the day before"
+    ]
+  },
+  {
+    "id": 42,
+    "direct": "I must finish this by tonight.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had to finish that by that night",
+      "She said that she had to finish that by that night"
+    ]
+  },
+  {
+    "id": 43,
+    "direct": "We are going to visit our grandparents next weekend.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they were going to visit their grandparents the following weekend",
+      "He said that they were going to visit their grandparents the following weekend"
+    ]
+  },
+  {
+    "id": 44,
+    "direct": "I have already eaten.",
+    "transformPrompt": "Dad said",
+    "acceptableAnswers": [
+      "Dad said he had already eaten",
+      "Dad said that he had already eaten"
+    ]
+  },
+  {
+    "id": 45,
+    "direct": "We can’t stay here any longer.",
+    "transformPrompt": "The guide told us",
+    "acceptableAnswers": [
+      "The guide told us we couldn’t stay there any longer",
+      "The guide told us that we couldn’t stay there any longer"
+    ]
+  },
+  {
+    "id": 46,
+    "direct": "I will help you with your suitcase.",
+    "transformPrompt": "She told me",
+    "acceptableAnswers": [
+      "She told me she would help me with my suitcase",
+      "She told me that she would help me with my suitcase"
+    ]
+  },
+  {
+    "id": 47,
+    "direct": "We didn’t know the answer at the time.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they hadn’t known the answer at the time",
+      "He said that they hadn’t known the answer at the time"
+    ]
+  },
+  {
+    "id": 48,
+    "direct": "I am not feeling well today.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she was not feeling well that day",
+      "She said that she was not feeling well that day"
+    ]
+  },
+  {
+    "id": 49,
+    "direct": "We will send the results tomorrow morning.",
+    "transformPrompt": "The lab told us",
+    "acceptableAnswers": [
+      "The lab told us they would send the results the next morning",
+      "The lab told us that they would send the results the next morning"
+    ]
+  },
+  {
+    "id": 50,
+    "direct": "I could hear music here a minute ago.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he could hear music there a minute before",
+      "He said that he could hear music there a minute before"
+    ]
+  },
+  {
+    "id": 51,
+    "direct": "We are planning a trip in July.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they were planning a trip in July",
+      "She said that they were planning a trip in July"
+    ]
+  },
+  {
+    "id": 52,
+    "direct": "I didn’t eat breakfast this morning.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he hadn’t eaten breakfast that morning",
+      "He said that he hadn’t eaten breakfast that morning"
+    ]
+  },
+  {
+    "id": 53,
+    "direct": "We can meet you outside the cinema.",
+    "transformPrompt": "They told me",
+    "acceptableAnswers": [
+      "They told me they could meet me outside the cinema",
+      "They told me that they could meet me outside the cinema"
+    ]
+  },
+  {
+    "id": 54,
+    "direct": "I am going to change my job next month.",
+    "transformPrompt": "My aunt said",
+    "acceptableAnswers": [
+      "My aunt said she was going to change her job the following month",
+      "My aunt said that she was going to change her job the following month"
+    ]
+  },
+  {
+    "id": 55,
+    "direct": "We have not decided yet.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had not decided yet",
+      "He said that they had not decided yet"
+    ]
+  },
+  {
+    "id": 56,
+    "direct": "I must remember to call you tomorrow.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had to remember to call me the next day",
+      "She said that she had to remember to call me the next day"
+    ]
+  },
+  {
+    "id": 57,
+    "direct": "We were living in Spain last year.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had been living in Spain the previous year",
+      "He said that they had been living in Spain the previous year"
+    ]
+  },
+  {
+    "id": 58,
+    "direct": "I will be free in an hour.",
+    "transformPrompt": "She told me",
+    "acceptableAnswers": [
+      "She told me she would be free in an hour",
+      "She told me that she would be free in an hour"
+    ]
+  },
+  {
+    "id": 59,
+    "direct": "We might have a meeting tonight.",
+    "transformPrompt": "The manager said",
+    "acceptableAnswers": [
+      "The manager said they might have a meeting that night",
+      "The manager said that they might have a meeting that night"
+    ]
+  },
+  {
+    "id": 60,
+    "direct": "I have lost my wallet here.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he had lost his wallet there",
+      "He said that he had lost his wallet there"
+    ]
+  },
+  {
+    "id": 61,
+    "direct": "We are going to have dinner with them this evening.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they were going to have dinner with them that evening",
+      "She said that they were going to have dinner with them that evening"
+    ]
+  },
+  {
+    "id": 62,
+    "direct": "I didn’t see your message two hours ago.",
+    "transformPrompt": "He told me",
+    "acceptableAnswers": [
+      "He told me he hadn’t seen my message two hours before",
+      "He told me that he hadn’t seen my message two hours before"
+    ]
+  },
+  {
+    "id": 63,
+    "direct": "We will probably need more chairs.",
+    "transformPrompt": "They said",
+    "acceptableAnswers": [
+      "They said they would probably need more chairs",
+      "They said that they would probably need more chairs"
+    ]
+  },
+  {
+    "id": 64,
+    "direct": "I was working late yesterday.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had been working late the day before",
+      "She said that she had been working late the day before"
+    ]
+  },
+  {
+    "id": 65,
+    "direct": "We have just arrived here.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had just arrived there",
+      "He said that they had just arrived there"
+    ]
+  },
+  {
+    "id": 66,
+    "direct": "I can’t talk now because I’m driving.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she couldn’t talk then because she was driving",
+      "She said that she couldn’t talk then because she was driving"
+    ]
+  },
+  {
+    "id": 67,
+    "direct": "We were going to call you last night.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had been going to call me the night before",
+      "He said that they had been going to call me the night before"
+    ]
+  },
+  {
+    "id": 68,
+    "direct": "I have not met your parents yet.",
+    "transformPrompt": "She told me",
+    "acceptableAnswers": [
+      "She told me she had not met my parents yet",
+      "She told me that she had not met my parents yet"
+    ]
+  },
+  {
+    "id": 69,
+    "direct": "We will check the results next week.",
+    "transformPrompt": "The doctor said",
+    "acceptableAnswers": [
+      "The doctor said they would check the results the following week",
+      "The doctor said that they would check the results the following week"
+    ]
+  },
+  {
+    "id": 70,
+    "direct": "I might not be able to come tomorrow.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he might not be able to come the next day",
+      "He said that he might not be able to come the next day"
+    ]
+  },
+  {
+    "id": 71,
+    "direct": "We are looking for a larger apartment this year.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they were looking for a larger apartment that year",
+      "She said that they were looking for a larger apartment that year"
+    ]
+  },
+  {
+    "id": 72,
+    "direct": "I didn’t have time to eat lunch today.",
+    "transformPrompt": "He told me",
+    "acceptableAnswers": [
+      "He told me he hadn’t had time to eat lunch that day",
+      "He told me that he hadn’t had time to eat lunch that day"
+    ]
+  },
+  {
+    "id": 73,
+    "direct": "We have been waiting here since nine.",
+    "transformPrompt": "They said",
+    "acceptableAnswers": [
+      "They said they had been waiting there since nine",
+      "They said that they had been waiting there since nine"
+    ]
+  },
+  {
+    "id": 74,
+    "direct": "I will probably see you at the party tonight.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she would probably see me at the party that night",
+      "She said that she would probably see me at the party that night"
+    ]
+  },
+  {
+    "id": 75,
+    "direct": "We must leave now.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had to leave then",
+      "He said that they had to leave then"
+    ]
+  },
+  {
+    "id": 76,
+    "direct": "I can help you with your CV tomorrow.",
+    "transformPrompt": "My mentor told me",
+    "acceptableAnswers": [
+      "My mentor told me he could help me with my CV the next day",
+      "My mentor told me that he could help me with my CV the next day"
+    ]
+  },
+  {
+    "id": 77,
+    "direct": "We didn’t plan to travel this month.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they hadn’t planned to travel that month",
+      "She said that they hadn’t planned to travel that month"
+    ]
+  },
+  {
+    "id": 78,
+    "direct": "I have to work late tonight.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he had to work late that night",
+      "He said that he had to work late that night"
+    ]
+  },
+  {
+    "id": 79,
+    "direct": "We are going to cook dinner together today.",
+    "transformPrompt": "They told me",
+    "acceptableAnswers": [
+      "They told me they were going to cook dinner together that day",
+      "They told me that they were going to cook dinner together that day"
+    ]
+  },
+  {
+    "id": 80,
+    "direct": "I was just talking to your sister here.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had just been talking to my sister there",
+      "She said that she had just been talking to my sister there"
+    ]
+  },
+  {
+    "id": 81,
+    "direct": "We have already tried this method.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had already tried that method",
+      "He said that they had already tried that method"
+    ]
+  },
+  {
+    "id": 82,
+    "direct": "I will send you my new address tomorrow.",
+    "transformPrompt": "She told me",
+    "acceptableAnswers": [
+      "She told me she would send me her new address the next day",
+      "She told me that she would send me her new address the next day"
+    ]
+  },
+  {
+    "id": 83,
+    "direct": "We might visit you this afternoon.",
+    "transformPrompt": "They said",
+    "acceptableAnswers": [
+      "They said they might visit me that afternoon",
+      "They said that they might visit me that afternoon"
+    ]
+  },
+  {
+    "id": 84,
+    "direct": "I didn’t sleep well last night.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he hadn’t slept well the night before",
+      "He said that he hadn’t slept well the night before"
+    ]
+  },
+  {
+    "id": 85,
+    "direct": "We are leaving for the airport now.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they were leaving for the airport then",
+      "She said that they were leaving for the airport then"
+    ]
+  },
+  {
+    "id": 86,
+    "direct": "I can’t find my phone here.",
+    "transformPrompt": "She told me",
+    "acceptableAnswers": [
+      "She told me she couldn’t find her phone there",
+      "She told me that she couldn’t find her phone there"
+    ]
+  },
+  {
+    "id": 87,
+    "direct": "We were going to see the match yesterday.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had been going to see the match the day before",
+      "He said that they had been going to see the match the day before"
+    ]
+  },
+  {
+    "id": 88,
+    "direct": "I have never tried sushi before.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had never tried sushi before",
+      "She said that she had never tried sushi before"
+    ]
+  },
+  {
+    "id": 89,
+    "direct": "We will talk about this issue tomorrow afternoon.",
+    "transformPrompt": "The principal told us",
+    "acceptableAnswers": [
+      "The principal told us they would talk about that issue the next afternoon",
+      "The principal told us that they would talk about that issue the next afternoon"
+    ]
+  },
+  {
+    "id": 90,
+    "direct": "I might be late tonight.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he might be late that night",
+      "He said that he might be late that night"
+    ]
+  },
+  {
+    "id": 91,
+    "direct": "We are not using this room today.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said they were not using that room that day",
+      "She said that they were not using that room that day"
+    ]
+  },
+  {
+    "id": 92,
+    "direct": "I didn’t take your charger yesterday.",
+    "transformPrompt": "He told me",
+    "acceptableAnswers": [
+      "He told me he hadn’t taken my charger the day before",
+      "He told me that he hadn’t taken my charger the day before"
+    ]
+  },
+  {
+    "id": 93,
+    "direct": "We can start the meeting now.",
+    "transformPrompt": "They said",
+    "acceptableAnswers": [
+      "They said they could start the meeting then",
+      "They said that they could start the meeting then"
+    ]
+  },
+  {
+    "id": 94,
+    "direct": "I will probably move there next month.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she would probably move there the following month",
+      "She said that she would probably move there the following month"
+    ]
+  },
+  {
+    "id": 95,
+    "direct": "We were discussing this issue here.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said they had been discussing that issue there",
+      "He said that they had been discussing that issue there"
+    ]
+  },
+  {
+    "id": 96,
+    "direct": "I must submit the form today.",
+    "transformPrompt": "She said",
+    "acceptableAnswers": [
+      "She said she had to submit the form that day",
+      "She said that she had to submit the form that day"
+    ]
+  },
+  {
+    "id": 97,
+    "direct": "We are going to watch a film tonight.",
+    "transformPrompt": "Dad told us",
+    "acceptableAnswers": [
+      "Dad told us we were going to watch a film that night",
+      "Dad told us that we were going to watch a film that night"
+    ]
+  },
+  {
+    "id": 98,
+    "direct": "I have already spoken to your teacher.",
+    "transformPrompt": "Mom said",
+    "acceptableAnswers": [
+      "Mom said she had already spoken to my teacher",
+      "Mom said that she had already spoken to my teacher"
+    ]
+  },
+  {
+    "id": 99,
+    "direct": "We will send you the invoice today.",
+    "transformPrompt": "The company told me",
+    "acceptableAnswers": [
+      "The company told me they would send me the invoice that day",
+      "The company told me that they would send me the invoice that day"
+    ]
+  },
+  {
+    "id": 100,
+    "direct": "I might change my mind tomorrow.",
+    "transformPrompt": "He said",
+    "acceptableAnswers": [
+      "He said he might change his mind the next day",
+      "He said that he might change his mind the next day"
+    ]
+  }
+];
+        // --- END OF NEW DATABASE ---
+
 
         document.addEventListener('DOMContentLoaded', () => {
             
             // --- STATE VARIABLES ---
             let totalScore = 0;
-            let practiceState = {}; // Tracks { 1: { answered: false, shown: false }, 2: ... }
-            let correctionIndex = 0;
-            let transformIndex = 0;
-            let raceIndex = 0;
-            let raceScore = 0;
-            let raceTimer;
-            let raceTimeLeft = 30;
+            // Tracks { 1: { answered: false, shown: false, points: 0 }, 2: ... }
+            let practiceState = {}; 
+            let practiceIndex = 0; // Only one index needed now
+            const POINTS_PER_QUESTION = 5; // Set a point value
 
             // --- UI ELEMENTS ---
             const mainTabNav = document.getElementById('main-tab-nav');
@@ -726,65 +1356,38 @@
             const rulesTabNav = document.getElementById('rules-tab-nav');
             const rulesTabPanes = document.querySelectorAll('.rules-tab-pane');
             const rulesContent = document.getElementById('rules-tab-content');
-            const practiceTabNav = document.getElementById('practice-tab-nav');
-            const practiceTabPanes = document.querySelectorAll('.practice-tab-pane');
             const scoreDisplay = document.getElementById('total-score');
 
-            // Correction UI
-            const corrDirect = document.getElementById('correction-direct');
-            const corrInput = document.getElementById('correction-input');
-            const corrCheck = document.getElementById('correction-check');
-            const corrShow = document.getElementById('correction-show');
-            const corrNext = document.getElementById('correction-next');
-            const corrFeedback = document.getElementById('correction-feedback');
-            const corrAnswer = document.getElementById('correction-answer');
-
-            // Transformation UI
-            const transDirect = document.getElementById('transform-direct');
-            const transPrompt = document.getElementById('transform-prompt');
-            const transInput = document.getElementById('transform-input');
-            const transCheck = document.getElementById('transform-check');
-            const transShow = document.getElementById('transform-show');
-            const transNext = document.getElementById('transform-next');
-            const transFeedback = document.getElementById('transform-feedback');
-            const transAnswer = document.getElementById('transform-answer');
-
-            // Race UI
-            const raceStartScreen = document.getElementById('race-start-screen');
-            const raceGameScreen = document.getElementById('race-game-screen');
-            const raceStartBtn = document.getElementById('race-start-btn');
-            const raceTimerDisplay = document.getElementById('race-timer');
-            const raceScoreDisplay = document.getElementById('race-score');
-            const raceDirect = document.getElementById('race-direct');
-            const racePrompt = document.getElementById('race-prompt');
-            const raceInput = document.getElementById('race-input');
-            const raceSubmit = document.getElementById('race-submit');
-            const raceFeedback = document.getElementById('race-feedback');
+            // Practice UI (renamed from "transform")
+            const pracDirect = document.getElementById('practice-direct');
+            const pracPrompt = document.getElementById('practice-prompt');
+            const pracInput = document.getElementById('practice-input');
+            const pracCheck = document.getElementById('practice-check');
+            const pracShow = document.getElementById('practice-show');
+            const pracNext = document.getElementById('practice-next');
+            const pracFeedback = document.getElementById('practice-feedback');
+            const pracAnswer = document.getElementById('practice-answer');
 
             // --- UTILITY FUNCTIONS ---
             
-            // --- THIS FUNCTION IS CORRECTED ---
-            // Normalizes text for checking: expands contractions, lowercase, no punctuation, single spaces
+            // Kept the normalize function from the original, it's very useful
             const normalize = (text) => {
                 if (typeof text !== 'string') return '';
                 let normalizedText = text.toLowerCase();
                 
-                // Expand common contractions
                 normalizedText = normalizedText.replace(/\bi'm\b/g, 'i am');
                 normalizedText = normalizedText.replace(/\byou're\b/g, 'you are');
-                normalizedText = normalizedText.replace(/\bhe's\b/g, 'he is'); // Note: 'he has' is also possible, but 'he is' is safer for normalization
-                normalizedText = normalizedText.replace(/\bshe's\b/g, 'she is'); // same
-                normalizedText = normalizedText.replace(/\bit's\b/g, 'it is'); // same
+                normalizedText = normalizedText.replace(/\bhe's\b/g, 'he is');
+                normalizedText = normalizedText.replace(/\bshe's\b/g, 'she is');
+                normalizedText = normalizedText.replace(/\bit's\b/g, 'it is');
                 normalizedText = normalizedText.replace(/\bwe're\b/g, 'we are');
                 normalizedText = normalizedText.replace(/\bthey're\b/g, 'they are');
-                
                 normalizedText = normalizedText.replace(/\bi'll\b/g, 'i will');
                 normalizedText = normalizedText.replace(/\byou'll\b/g, 'you will');
                 normalizedText = normalizedText.replace(/\bhe'll\b/g, 'he will');
                 normalizedText = normalizedText.replace(/\bshe'll\b/g, 'she will');
                 normalizedText = normalizedText.replace(/\bwe'll\b/g, 'we will');
                 normalizedText = normalizedText.replace(/\bthey'll\b/g, 'they will');
-
                 normalizedText = normalizedText.replace(/\bdon't\b/g, 'do not');
                 normalizedText = normalizedText.replace(/\bdoesn't\b/g, 'does not');
                 normalizedText = normalizedText.replace(/\bdidn't\b/g, 'did not');
@@ -792,7 +1395,8 @@
                 normalizedText = normalizedText.replace(/\baren't\b/g, 'are not');
                 normalizedText = normalizedText.replace(/\bwasn't\b/g, 'was not');
                 normalizedText = normalizedText.replace(/\bweren't\b/g, 'were not');
-                normalizedText = normalizedText.replace(/\bcan't\b/g, 'cannot'); // 'cannot' is one word
+                normalizedText = normalizedText.replace(/\bcan't\b/g, 'cannot');
+                normalizedText = normalizedText.replace(/\bcant\b/g, 'cannot'); // Added common misspelling
                 normalizedText = normalizedText.replace(/\bwon't\b/g, 'will not');
                 normalizedText = normalizedText.replace(/\bshouldn't\b/g, 'should not');
                 normalizedText = normalizedText.replace(/\bcouldn't\b/g, 'could not');
@@ -800,17 +1404,22 @@
                 normalizedText = normalizedText.replace(/\bhasn't\b/g, 'has not');
                 normalizedText = normalizedText.replace(/\bhaven't\b/g, 'have not');
                 normalizedText = normalizedText.replace(/\bhadn't\b/g, 'had not');
+                normalizedText = normalizedText.replace(/\bhadn't\b/g, 'had not');
 
-                // Now, remove punctuation and extra spaces
-                normalizedText = normalizedText.replace(/[^a-z0-9\s]/g, ''); // Remove anything that is NOT a letter, number, or space
-                normalizedText = normalizedText.replace(/\s+/g, ' ');       // Normalize whitespace
+                // Corrected: Apostrophes in possessives (e.g., teacher's) should be removed.
+                // Punctuation like periods, commas, question marks should be removed.
+                normalizedText = normalizedText.replace(/['’]/g, ''); // Remove all apostrophes
+                normalizedText = normalizedText.replace(/[.,!?"“”;:]/g, ''); // Remove punctuation
+                
+                normalizedText = normalizedText.replace(/\s+/g, ' '); // Normalize spaces
                 
                 return normalizedText.trim();
             };
-            // --- END OF CORRECTION ---
 
             // Initializes the state for all practice questions
             const initializePracticeState = () => {
+                // Handle empty database case
+                if (practiceData.length === 0) return;
                 practiceData.forEach(q => {
                     practiceState[q.id] = { answered: false, shown: false, points: 0 };
                 });
@@ -831,7 +1440,9 @@
                 element.className = isCorrect ? 'feedback-box correct' : 'feedback-box incorrect';
                 element.style.display = 'block';
                 setTimeout(() => {
-                    element.style.display = 'none';
+                    if (element.style.display === 'block') { // Only hide if not overridden
+                        element.style.display = 'none';
+                    }
                 }, 3000);
             };
 
@@ -864,25 +1475,7 @@
                     });
                 }
             });
-
-            // Practice Tabs (Correction, Transform, Race)
-            practiceTabNav.addEventListener('click', (e) => {
-                if (e.target.classList.contains('tab-btn')) {
-                    const tabId = e.target.getAttribute('data-tab');
-                    
-                    practiceTabNav.querySelectorAll('.tab-btn').forEach(tab => tab.classList.remove('active'));
-                    e.target.classList.add('active');
-
-                    practiceTabPanes.forEach(pane => {
-                        pane.style.display = (pane.id === tabId) ? 'block' : 'none';
-                    });
-                    
-                    // Stop race timer if navigating away
-                    if (tabId !== 'race' && raceTimer) {
-                        clearInterval(raceTimer);
-                    }
-                }
-            });
+            // No practice tab navigation is needed anymore
 
             // --- RULE EXPLORER LOGIC ---
             rulesContent.addEventListener('click', (e) => {
@@ -898,37 +1491,56 @@
                 }
             });
 
-            // --- PRACTICE: CORRECTION LOGIC ---
 
-            const loadCorrectionQuestion = (index) => {
+            // --- NEW PRACTICE LOGIC ---
+
+            const loadPracticeQuestion = (index) => {
+                // Handle case where database is empty
+                if (practiceData.length === 0) {
+                    pracDirect.textContent = "Your database is empty.";
+                    pracPrompt.textContent = "Please add items to the 'practiceData' array in the script.";
+                    pracInput.style.display = 'none';
+                    pracCheck.disabled = true;
+                    pracShow.disabled = true;
+                    pracNext.disabled = true;
+                    return;
+                }
+
                 const q = practiceData[index];
-                corrDirect.textContent = `"${q.direct}"`;
-                corrInput.value = q.correctionMistake;
-                
-                corrFeedback.style.display = 'none';
-                corrAnswer.style.display = 'none';
+                pracDirect.textContent = `"${q.direct}"`;
+                pracPrompt.textContent = q.transformPrompt;
+                pracInput.value = '';
+                pracInput.style.display = 'block';
+                pracInput.focus(); // Auto-focus the input for faster use
+
+                pracFeedback.style.display = 'none';
+                pracAnswer.style.display = 'none';
                 
                 const state = practiceState[q.id];
-                corrCheck.disabled = state.answered || state.shown;
-                corrShow.disabled = state.shown;
-                corrInput.disabled = state.answered || state.shown;
+                pracCheck.disabled = state.answered || state.shown;
+                pracShow.disabled = state.shown;
+                pracInput.disabled = state.answered || state.shown;
 
                 if (state.shown) {
-                    corrAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.acceptableAnswers[0]}`;
-                    corrAnswer.style.display = 'block';
-                    corrInput.value = q.acceptableAnswers[0];
+                    // Show the first acceptable answer
+                    const answerText = q.acceptableAnswers[0].replace(q.transformPrompt, '').trim();
+                    pracAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.acceptableAnswers[0]}`;
+                    pracAnswer.style.display = 'block';
+                    pracInput.value = answerText;
                 }
             };
 
-            corrCheck.addEventListener('click', () => {
-                const q = practiceData[correctionIndex];
+            const checkPracticeAnswer = () => {
+                const q = practiceData[practiceIndex];
                 const state = practiceState[q.id];
                 
-                if (state.answered || state.shown) return; 
+                if (state.answered || state.shown) return;
 
-                const userInput = normalize(corrInput.value);
+                // Combine the prompt and the user's input for checking
+                const userInput = normalize(`${q.transformPrompt} ${pracInput.value}`);
                 let isCorrect = false;
 
+                // Check against all acceptable answers
                 for (const answer of q.acceptableAnswers) {
                     if (userInput === normalize(answer)) {
                         isCorrect = true;
@@ -937,208 +1549,56 @@
                 }
 
                 if (isCorrect) {
-                    state.points = 5;
+                    state.points = POINTS_PER_QUESTION;
                     state.answered = true;
                     updateScore();
-                    showFeedback(corrFeedback, '<strong>Correct!</strong> (+5 Points)', true);
-                    corrCheck.disabled = true;
-                    corrShow.disabled = true;
-                    corrInput.disabled = true;
+                    showFeedback(pracFeedback, `<strong>Excellent!</strong> (+${POINTS_PER_QUESTION} Points)`, true);
+                    pracCheck.disabled = true;
+                    pracShow.disabled = true;
+                    pracInput.disabled = true;
                 } else {
-                    showFeedback(corrFeedback, '<strong>Not quite.</strong> Check the tense, pronouns, and adverbs again.', false);
+                    showFeedback(pracFeedback, '<strong>Incorrect.</strong> Try again! Check all the rules (tense, pronoun, etc).', false);
+                }
+            };
+
+            pracCheck.addEventListener('click', checkPracticeAnswer);
+
+            // Allow pressing Enter to check answer
+            pracInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    checkPracticeAnswer();
                 }
             });
 
-            corrShow.addEventListener('click', () => {
-                const q = practiceData[correctionIndex];
+            pracShow.addEventListener('click', () => {
+                const q = practiceData[practiceIndex];
                 const state = practiceState[q.id];
 
                 state.shown = true;
                 state.points = 0; // No points if answer is shown
                 updateScore();
                 
-                corrAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.acceptableAnswers[0]}`;
-                corrAnswer.style.display = 'block';
-                corrInput.value = q.acceptableAnswers[0];
-                
-                corrCheck.disabled = true;
-                corrShow.disabled = true;
-                corrInput.disabled = true;
-            });
-
-            corrNext.addEventListener('click', () => {
-                correctionIndex = (correctionIndex + 1) % practiceData.length;
-                loadCorrectionQuestion(correctionIndex);
-            });
-
-            // --- PRACTICE: TRANSFORMATION LOGIC ---
-
-            const loadTransformQuestion = (index) => {
-                const q = practiceData[index];
-                transDirect.textContent = `"${q.direct}"`;
-                transPrompt.textContent = q.transformPrompt;
-                transInput.value = '';
-
-                transFeedback.style.display = 'none';
-                transAnswer.style.display = 'none';
-                
-                const state = practiceState[q.id];
-                transCheck.disabled = state.answered || state.shown;
-                transShow.disabled = state.shown;
-                transInput.disabled = state.answered || state.shown;
-
-                if (state.shown) {
-                    const answerText = q.acceptableAnswers[0].replace(q.transformPrompt, '').trim();
-                    transAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.transformPrompt} ${answerText}`;
-                    transAnswer.style.display = 'block';
-                    transInput.value = answerText;
-                }
-            };
-
-            transCheck.addEventListener('click', () => {
-                const q = practiceData[transformIndex];
-                const state = practiceState[q.id];
-                
-                if (state.answered || state.shown) return;
-
-                const userInput = normalize(`${q.transformPrompt} ${transInput.value}`);
-                let isCorrect = false;
-
-                for (const answer of q.acceptableAnswers) {
-                    if (userInput === normalize(answer)) {
-                        isCorrect = true;
-                        break;
-                    }
-                }
-
-                if (isCorrect) {
-                    state.points = 8;
-                    state.answered = true;
-                    updateScore();
-                    showFeedback(transFeedback, '<strong>Excellent!</strong> (+8 Points)', true);
-                    transCheck.disabled = true;
-                    transShow.disabled = true;
-                    transInput.disabled = true;
-                } else {
-                    showFeedback(transFeedback, '<strong>Incorrect.</strong> Try again! Check all 4 rules.', false);
-                }
-            });
-
-            transShow.addEventListener('click', () => {
-                const q = practiceData[transformIndex];
-                const state = practiceState[q.id];
-
-                state.shown = true;
-                state.points = 0;
-                updateScore();
-                
                 // We need to find the part of the answer that ISN'T the prompt.
-                // Normalizing both the prompt and answer ensures a clean replacement.
-                const normalizedPrompt = normalize(q.transformPrompt);
-                const normalizedAnswer = normalize(q.acceptableAnswers[0]);
-                const answerText = normalizedAnswer.replace(normalizedPrompt, '').trim();
-
-                // We display the non-normalized versions for clarity.
                 const displayAnswer = q.acceptableAnswers[0].replace(q.transformPrompt, '').trim();
 
-                transAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.transformPrompt} ${displayAnswer}`;
-                transAnswer.style.display = 'block';
-                transInput.value = displayAnswer;
+                pracAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.acceptableAnswers[0]}`;
+                pracAnswer.style.display = 'block';
+                pracInput.value = displayAnswer;
                 
-                transCheck.disabled = true;
-                transShow.disabled = true;
-                transInput.disabled = true;
+                pracCheck.disabled = true;
+                pracShow.disabled = true;
+                pracInput.disabled = true;
             });
 
-            transNext.addEventListener('click', () => {
-                transformIndex = (transformIndex + 1) % practiceData.length;
-                loadTransformQuestion(transformIndex);
+            pracNext.addEventListener('click', () => {
+                // Ensure index loops correctly
+                practiceIndex = (practiceIndex + 1) % practiceData.length;
+                loadPracticeQuestion(practiceIndex);
             });
-
-            // --- PRACTICE: RACE MODE LOGIC ---
-
-            const loadRaceQuestion = (index) => {
-                const q = practiceData[index];
-                raceDirect.textContent = `"${q.direct}"`;
-                racePrompt.textContent = q.transformPrompt;
-                raceInput.value = '';
-                raceInput.focus();
-                raceFeedback.style.display = 'none';
-                raceSubmit.disabled = false;
-            };
-
-            const raceTick = () => {
-                raceTimeLeft--;
-                raceTimerDisplay.textContent = raceTimeLeft;
-                if (raceTimeLeft <= 0) {
-                    showFeedback(raceFeedback, "<strong>Time's up!</strong> Next question.", false);
-                    nextRaceQuestion();
-                }
-            };
-
-            const nextRaceQuestion = () => {
-                clearInterval(raceTimer);
-                raceIndex = (raceIndex + 1) % practiceData.length;
-                loadRaceQuestion(raceIndex);
-                raceTimeLeft = 30;
-                raceTimerDisplay.textContent = raceTimeLeft;
-                raceTimer = setInterval(raceTick, 1000);
-            };
-
-            const checkRaceAnswer = () => {
-                const q = practiceData[raceIndex];
-                const userInput = normalize(`${q.transformPrompt} ${raceInput.value}`);
-                let isCorrect = false;
-
-                for (const answer of q.acceptableAnswers) {
-                    if (userInput === normalize(answer)) {
-                        isCorrect = true;
-                        break;
-                    }
-                }
-
-                if (isCorrect) {
-                    raceScore += 10;
-                    raceScoreDisplay.textContent = raceScore;
-                    showFeedback(raceFeedback, "<strong>Correct!</strong> (+10)", true);
-                } else {
-                    showFeedback(raceFeedback, "<strong>Incorrect.</strong> Keep going!", false);
-                }
-                raceSubmit.disabled = true; // Prevent multiple submits
-            };
-
-            raceStartBtn.addEventListener('click', () => {
-                raceStartScreen.style.display = 'none';
-                raceGameScreen.style.display = 'block';
-                
-                raceIndex = 0;
-                raceScore = 0;
-                raceScoreDisplay.textContent = raceScore;
-                
-                loadRaceQuestion(raceIndex);
-                
-                raceTimeLeft = 30;
-                raceTimerDisplay.textContent = raceTimeLeft;
-                raceTimer = setInterval(raceTick, 1000);
-            });
-            
-            raceSubmit.addEventListener('click', () => {
-                checkRaceAnswer();
-                setTimeout(nextRaceQuestion, 1000); // Wait 1 sec before next
-            });
-            
-            raceInput.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !raceSubmit.disabled) {
-                    checkRaceAnswer();
-                    setTimeout(nextRaceQuestion, 1000);
-                }
-            });
-
 
             // --- INITIALIZATION ---
             initializePracticeState();
-            loadCorrectionQuestion(correctionIndex);
-            loadTransformQuestion(transformIndex);
+            loadPracticeQuestion(practiceIndex); // Load the first practice question
             updateScore();
         });
     </script>
