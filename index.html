@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Title changed to reflect the new focus -->
     <title>Direct to Indirect Speech Trainer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- All styling from the original file is preserved -->
     <style>
         :root {
             --primary-300: #F9C97A;
@@ -204,7 +202,6 @@
             <p class="text-xl text-[var(--text-2)]">Learn the Rules, then Practice Transformation</p>
         </header>
 
-        <!-- Main tab navigation is kept -->
         <nav class="flex flex-wrap justify-center gap-2 mb-0" id="main-tab-nav">
             <button class="main-tab-btn active" data-tab="rules">Rule Explorer</button>
             <button class="main-tab-btn" data-tab="practice">Practice Page</button>
@@ -212,7 +209,6 @@
 
         <main id="main-tab-content">
 
-            <!-- "Rule Explorer" section is kept exactly as-is -->
             <section id="rules" class="main-tab-pane card !border-none !shadow-none">
                 <nav class="flex flex-wrap justify-center gap-3 p-8 pb-4" id="rules-tab-nav">
                     <button class="tab-btn active" data-tab="tenses">Tense Backshift</button>
@@ -385,11 +381,9 @@
                 </div>
             </section>
 
-            <!-- "Practice Page" section is now simplified -->
             <section id="practice" class="main-tab-pane" style="display: none;">
                 
                 <div class="p-6 md:p-8">
-                    <!-- Practice tabs are removed, only score is kept -->
                     <div class="flex flex-col sm:flex-row justify-end sm:items-center mb-6 gap-4">
                         <div class="card p-4 text-center">
                             <span class="text-lg font-bold text-[var(--text-2)]">Total Score:</span>
@@ -397,7 +391,6 @@
                         </div>
                     </div>
 
-                    <!-- This is the "Transformation" section, now the main practice UI -->
                     <section id="practice-main" class="card p-6 md:p-8">
                         <h2 class="text-2xl font-bold mb-4">Sentence Transformation</h2>
                         <p class="text-lg text-[var(--text-2)] mb-6">Read the direct speech, then complete the reported speech sentence.</p>
@@ -410,9 +403,7 @@
                         <div class="mb-4">
                             <strong class="text-[var(--text-muted)]">Reported Speech:</strong>
                             <div class="flex flex-col sm:flex-row sm:items-center gap-2 mt-1">
-                                <!-- This is the prompt you wanted (e.g., "He said") -->
                                 <span id="practice-prompt" class="font-semibold text-[var(--text-2)]">He said</span>
-                                <!-- This is the input for the student -->
                                 <input type="text" id="practice-input" class="practice-input flex-1" placeholder="...finish the sentence">
                             </div>
                         </div>
@@ -1583,7 +1574,7 @@
 
                 pracAnswer.innerHTML = `<strong>Correct Answer:</strong> ${q.acceptableAnswers[0]}`;
                 pracAnswer.style.display = 'block';
-                pracInput.value = displayAnswer;
+                // pracInput.value = displayAnswer; // <-- THIS LINE WAS REMOVED
                 
                 pracCheck.disabled = true;
                 pracShow.disabled = true;
